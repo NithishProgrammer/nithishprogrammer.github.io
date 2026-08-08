@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmation</title>
+    <link href="https://nithishprogrammer.github.io/Nithish/home_icon.svg" rel="icon">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body style="margin: 0; padding: 0; font-family: Arial, sans-serif; background-color: #89CFF0; color: #000;">
+    <table width="100%" style="background-color: #89CFF0; margin: 0; padding: 0;" cellpadding="0" cellspacing="0">
+        <tr>
+            <td align="center">
+                <!-- Main container -->
+                <table width="90%" style="max-width: 100%; background-color: white; border-radius: 10px; margin: 20px; padding: 20px; box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);" cellpadding="0" cellspacing="0">
+                    <tr>
+                        <td style="text-align: center;">
+                            <h1 style="color: #89CFF0; margin-bottom: 10px;">Thank You for Your Order!</h1>
+                            <p style="color: #000; font-size: 16px; margin: 10px 0;" id="paraatart">Your order of a <b> <span id="productnnn"> hoodie </span> </b> has been confirmed, by Nithish.</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="text-align: center; padding: 20px;">
+                            <img src="https://nithishprogrammer.github.io/Nithish/merch/Hoodie_pic.jpg" alt="Hoodie" style="width: 150px; height: auto; border-radius: 10px;" id="primg">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 10px; text-align: center;">
+                            <p style="color: #000; font-size: 14px; margin: 10px 0;">
+                                Delivery date will be shared soon in another email.
+                            </p>
+                            <p style="color: #000; font-size: 14px; margin: 10px 0;">
+                                <strong>Note:</strong> Only cash on delivery is available. Make sure to have <span id="pricer">₹900</span> ready.
+                            </p>
+                            <p style="color: #0047AB; font-size: 14px; margin: 10px 0; font-family: Rockwell, 'Rockwell Nova', 'Roboto Slab', 'DejaVu Serif', 'Sitka Small', serif;
+font-weight: 500;">
+                                The order will be dispatched by Amazon, and live tracking information will be shared in the next email.
+                            </p>
+                            <br>
+                            <button style="background-color: #0096FF; padding: 8px; border-radius: 6px; border: 0; color: white; font-weight: bold;" onclick="invoi()">Download Invoice</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="text-align: center; padding: 20px;">
+                            <a href="https://nithishprogrammer.github.io/Nithish/" target="_blank">
+                                <img src="https://nithishprogrammer.github.io/Nithish/nithish_icon.png" alt="Nithish Logo" style="width: 50px; height: auto;">
+                            </a>
+                            <p style="color: #89CFF0; font-size: 12px; margin: 10px 0;">© 2024 Nithish Programmer</p><br>
+                            <a href="https://nithishprogrammer.github.io/Nithish/merch/"><button style="color: white; background-color: #0096FF; border: 1px solid white; border-radius: 14px; padding: 10px; cursor: pointer;">Get back Store >></button></a>
+                        </td>
+                        
+                    </tr>
+                </table>
+                <!-- End of Main container -->
+            </td>
+        </tr>
+    </table>
+
+    <script>
+        let parast = document.getElementById('paraatart');
+        let primg = document.getElementById('primg');
+        let proname1 = document.getElementById('productnnn')
+        let prir = document.getElementById('pricer')
+
+        primg.src = localStorage.getItem("Pimg")
+        name = localStorage.getItem("Name")
+        size = localStorage.getItem("Size")
+        proname1 = localStorage.getItem("Productname")
+        parast.innerHTML = "Hey <b>" + name + '.</b> Your order of a <b>' + proname1 +'</b> of size <b>' + size + " </b>has been confirmed, by Nithish"
+        
+        prir.innerText = localStorage.getItem("Price")
+        
+        
+
+        function invoi(){
+
+            const { jsPDF } = window.jspdf;
+
+            const clientName = localStorage.getItem("Name");
+            const invoiceId = Math.floor(Math.random() * 100000);
+            const items = localStorage.getItem("Productname");
+            const totalAmount = localStorage.getItem("Price");
+            const size2 = localStorage.getItem("Size")
+
+            // Create a new jsPDF instance
+            const doc = new jsPDF();
+
+            // Title and basic info
+            doc.setFontSize(24);
+            doc.text("Invoice from Nithish's Merch", 14, 20);
+            doc.setFontSize(12);
+            doc.text(`Invoice ID: ${invoiceId}`, 14, 40);
+            doc.text(`Customer: ${clientName}`, 14, 50);
+            doc.text(`Date: ${new Date().toLocaleDateString()}`, 14, 60);
+
+            // Add Items
+            doc.text("Items:", 14, 70);
+            doc.text(items, 14, 80);
+
+            // Total Amount
+            doc.text(`Total Amount: Rs.${totalAmount}`, 14, 100);
+            doc.text(`Thanks for Buying from Nithish's Merch`, 14, 140);
+
+            // Generate PDF
+            doc.save(`${invoiceId}_${clientName}_Invoice.pdf`);
+            
+
+
+        }
+
+
+        
+        
+        
+    </script>
+</body>
+</html>

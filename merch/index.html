@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nithish - Store</title>
+    <link href="https://nithishprogrammer.github.io/Nithish/home_icon.svg" rel="icon">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: white;
+            color: #0096FF;
+        }
+        .container {
+            text-align: center;
+            padding: 20px;
+        }
+        .product-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+        .product-card {
+            background-color: white;
+            color: #0096FF;
+            width: calc(33.33% - 20px);
+            max-width: 300px;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        .product-card img {
+            max-width: 100%;
+            border-radius: 10px;
+        }
+        .button {
+            display: inline-block;
+            background-color: #21a2dd;
+            color: white;
+            padding: 10px 15px;
+            margin-top: 10px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        .button:hover {
+            background-color: #0077cc;
+        }
+        @media (max-width: 768px) {
+            .product-card {
+                width: calc(50% - 20px);
+            }
+        }
+        @media (max-width: 480px) {
+            .product-card {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 style="text-decoration: underline dotted; text-underline-offset: 8px; text-decoration-color: #7c7c7c;">Buy from Nithish</h1><br><br>
+        <div class="product-grid">
+            <!-- Product 1 -->
+            <div class="product-card">
+               <a href="https://nithishprogrammer.github.io/Nithish/merch/Hoodie_pic.png"> <img src="https://nithishprogrammer.github.io/Nithish/merch/Hoodie_pic.png" alt="Hoodie Picture" width="200px"> </a>
+                <h2>Hoodie with Your name and Nithish's Logo</h2>
+                <h4>100% cotton | Best Printing | 5 star Quality</h4>
+                <p style="text-decoration: underline; text-underline-offset: 4px;">Price: ₹850</p>
+                <p>🎨 Design Note: Instead of the logo of Nithish, the first letter of your name will be printed big, with the other words placed inside the first letter.</p>
+                <a href="https://nithishprogrammer.github.io/Nithish/merch/buy" class="button">Buy Now</a>
+            </div>
+            <!-- Product 2 -->
+
+            <div class="product-card">
+                <a href="https://primethread.in/wp-content/uploads/2022/04/morepeople-i-meet.webp"> <img src="https://primethread.in/wp-content/uploads/2022/04/morepeople-i-meet.webp" alt="Hoodie Picture" width="200px"> </a>
+                 <h2>Exclusively For Pet Lovers.</h2>
+                 <h4>100% cotton | Best Printing | 5 star Quality</h4>
+                 <p>Wash Care: Do Not Bleach, Hand Wash</p>
+                 <p style="text-decoration: underline; text-underline-offset: 4px;">Price: ₹400</p>
+                 <a href="https://nithishprogrammer.github.io/Nithish/merch/buy1" class="button">Buy Now</a>
+            
+             </div>
+        </div>
+    </div>
+</body>
+</html>
